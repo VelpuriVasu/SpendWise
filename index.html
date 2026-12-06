@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Student Expense Tracker</h1>
+
+    <!-- Balance & Summary -->
+    <div class="summary-card">
+      <div>
+        <h3>Remaining Balance</h3>
+        <p id="balance">₹0.00</p>
+      </div>
+      <div class="inc-exp">
+        <div>
+          <h4>Allowance / Income</h4>
+          <p id="total-income" class="plus">+₹0.00</p>
+        </div>
+        <div>
+          <h4>Total Spent</h4>
+          <p id="total-expense" class="minus">-₹0.00</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Transaction Form -->
+    <form id="transaction-form">
+      <h3>Add New Entry</h3>
+      <div class="form-row">
+        <input type="text" id="title" placeholder="Description (e.g., Mess Fee, Books)" required>
+        <input type="number" id="amount" placeholder="Amount (₹)" step="0.01" required>
+      </div>
+      <div class="form-row">
+        <select id="type">
+          <option value="expense">Expense (-)</option>
+          <option value="income">Income / Allowance (+)</option>
+        </select>
+        <select id="category">
+          <option value="Food">Food & Mess</option>
+          <option value="Academics">Books & Stationery</option>
+          <option value="Travel">Travel & Commute</option>
+          <option value="Hostel">Rent / Hostel</option>
+          <option value="Allowance">Pocket Money / Stipend</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <button type="submit">Add Transaction</button>
+    </form>
+
+    <!-- Filter & History -->
+    <div class="history-header">
+      <h3>Transaction History</h3>
+      <select id="filter-category">
+        <option value="All">All Categories</option>
+        <option value="Food">Food & Mess</option>
+        <option value="Academics">Books & Stationery</option>
+        <option value="Travel">Travel & Commute</option>
+        <option value="Hostel">Rent / Hostel</option>
+        <option value="Allowance">Pocket Money / Stipend</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <ul id="transaction-list" class="list"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
